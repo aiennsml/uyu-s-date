@@ -3,83 +3,128 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Notis Saman Ikhwan</title>
+  <title>Saman Ikhwan</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      margin: 0; min-height: 100vh; display: grid; place-items: center;
-      background: radial-gradient(circle at top, #4a0e1c, #0b0709 72%);
-      color: #fff; padding: 22px; overflow-x: hidden;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(160deg, #3b0915 0%, #090608 70%);
+      color: #fff;
     }
-    .card {
-      width: 100%; max-width: 400px; background: rgba(18, 10, 13, 0.94);
-      border: 1px solid rgba(185, 45, 78, 0.45); border-radius: 26px;
-      padding: 28px 22px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+    .box {
+      width: 100%;
+      max-width: 390px;
+      background: #140b0e;
+      border: 1px solid #8f1d35;
+      border-radius: 24px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
     }
-    .bar { height: 6px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; margin-bottom: 18px; }
-    .bar-fill { height: 100%; width: 20%; background: linear-gradient(90deg, #7a1228, #d6284c); transition: width .3s ease; }
-    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(150,20,48,0.35); color: #ffb3c1; margin-bottom: 14px; }
-    h1 { margin: 0 0 12px; font-size: 24px; line-height: 1.25; }
-    p { margin: 0 0 20px; color: #f1d5dc; line-height: 1.6; }
+    .tag {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #470c1a;
+      color: #ffb8c6;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 12px; font-size: 23px; line-height: 1.25; }
+    p { margin: 0 0 20px; color: #f2d8de; font-size: 15px; line-height: 1.5; }
     .btn {
-      display: inline-block; width: 100%; padding: 15px 18px; border-radius: 16px;
-      border: 1px solid rgba(255,130,155,0.35); background: linear-gradient(135deg, #9b1430, #5c091a);
-      color: #fff; font-weight: 800; font-size: 16px; text-decoration: none; cursor: pointer;
+      width: 100%;
+      padding: 15px;
+      border-radius: 14px;
+      border: 1px solid #e04f6d;
+      background: #8f1630;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
     }
-    .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; min-height: 120px; align-items: center; }
-    .agree, .dodge { padding: 13px 18px; border-radius: 14px; font-weight: 800; cursor: pointer; transition: transform .16s ease; }
-    .agree { border: 1px solid rgba(255,145,168,0.5); background: linear-gradient(135deg, #a81635, #630a1d); color: #fff; }
-    .dodge { border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.08); color: #f1d5dc; }
-    .note { margin-top: 12px; font-size: 13px; color: #ff9eb3; min-height: 20px; }
-    .ticket { margin-top: 14px; padding: 18px; border-radius: 20px; text-align: left; line-height: 1.75; background: rgba(122,18,40,0.35); border: 1.5px dashed rgba(235,92,122,0.75); }
-    .love { margin-top: 16px; font-weight: 800; color: #ff8fa6; }
-    .step { display: none; }
-    .step.active { display: block; }
+    .choices {
+      position: relative;
+      min-height: 130px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-sm {
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .yes { background: #9c1734; color: #fff; border: 1px solid #f06d88; }
+    .no  { background: #26181c; color: #f2d8de; border: 1px solid #6b4c53; }
+    .msg { min-height: 22px; margin-top: 12px; font-size: 13px; color: #ff9cb0; }
+    .pass {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 16px;
+      background: #240b12;
+      border: 1px dashed #df5672;
+      text-align: left;
+      line-height: 1.75;
+      font-size: 14px;
+    }
+    .love { margin-top: 16px; font-size: 17px; font-weight: 800; color: #ff8da4; }
+    .page { display: none; }
+    .page.show { display: block; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="bar"><div class="bar-fill" id="bar"></div></div>
-
-    <section class="step active" id="step1">
-      <div class="badge">Saman Rasmi</div>
+  <div class="box">
+    <div class="page show" data-page="1">
+      <div class="tag">PAGE 1 / 5</div>
       <h1>hellooo awak ada saman ni ikhwannn!!</h1>
       <p>haa tekan ni check saman awak</p>
-      <a class="btn" href="#step2" data-step="2">Check Saman Sekarang</a>
-    </section>
+      <button type="button" class="btn" data-next="2">Check Saman</button>
+    </div>
 
-    <section class="step" id="step2">
-      <div class="badge">Kes Berat</div>
+    <div class="page" data-page="2">
+      <div class="tag">PAGE 2 / 5</div>
       <h1>awk ingt awk boleh lari ke? byarr dlu mlam ni!!</h1>
-      <div class="row">
-        <a class="agree" href="#step3" data-step="3">Setuju</a>
-        <button type="button" class="dodge" id="no2">Tidak</button>
+      <div class="choices">
+        <button type="button" class="btn-sm yes" data-next="3">Setuju</button>
+        <button type="button" class="btn-sm no" id="p2No">Tidak</button>
       </div>
-      <div class="note" id="note2"></div>
-    </section>
+      <div class="msg" id="p2Msg"></div>
+    </div>
 
-    <section class="step" id="step3">
-      <div class="badge">Arahan Muktamad</div>
+    <div class="page" data-page="3">
+      <div class="tag">PAGE 3 / 5</div>
       <h1>JOM DATE. TITK.</h1>
-      <div class="row">
-        <button type="button" class="agree" id="agree3">Setuju</button>
-        <button type="button" class="dodge" id="think3">Fikir dulu</button>
+      <div class="choices">
+        <button type="button" class="btn-sm yes" id="p3Yes">Setuju</button>
+        <button type="button" class="btn-sm no" id="p3No">Fikir dulu</button>
       </div>
-      <div class="note" id="note3"></div>
-    </section>
+      <div class="msg" id="p3Msg"></div>
+    </div>
 
-    <section class="step" id="step4">
-      <div class="badge">Wajib Amik 🏍️</div>
+    <div class="page" data-page="4">
+      <div class="tag">PAGE 4 / 5</div>
       <h1>Amik saya sekali ya 🏍️</h1>
-      <p>Jangan lupa gerak amik saya sekali 🏍️. No excuse!</p>
-      <a class="btn" href="#step5" data-step="5">Dah On Enjin 🏍️</a>
-    </section>
+      <p>Jangan lupa gerak amik saya sekali 🏍️.</p>
+      <button type="button" class="btn" data-next="5">Dah On Enjin 🏍️</button>
+    </div>
 
-    <section class="step" id="step5">
-      <div class="badge">Saman Selesai</div>
+    <div class="page" data-page="5">
+      <div class="tag">PAGE 5 / 5</div>
       <h1>ilove you cinterr!! mahh!!</h1>
-      <p>I love you so much. Tiket rasmi malam ni:</p>
-      <div class="ticket">
+      <p>I love you so much.</p>
+      <div class="pass">
         <div><strong>Movie:</strong> Jumanji: Open World</div>
         <div><strong>Lokasi:</strong> GSC Puchong - IOI Mall</div>
         <div><strong>Masa:</strong> 12:35 AM (Fri, 25 Dec 2026)</div>
@@ -87,76 +132,54 @@
         <div><strong>Driver:</strong> Ikhwan 🏍️</div>
       </div>
       <div class="love">I love you so much!</div>
-    </section>
+    </div>
   </div>
 
   <script>
     (function () {
-      let dodgeCount = 0;
+      const pages = Array.from(document.querySelectorAll('.page'));
+      let runCount = 0;
 
-      function showStep(num) {
-        const n = Math.min(5, Math.max(1, Number(num) || 1));
-        for (let i = 1; i <= 5; i++) {
-          const el = document.getElementById('step' + i);
-          if (el) el.classList.toggle('active', i === n);
-        }
-        const bar = document.getElementById('bar');
-        if (bar) bar.style.width = (n * 20) + '%';
-        if (location.hash !== '#step' + n) {
-          history.replaceState(null, '', '#step' + n);
-        }
-      }
-
-      document.addEventListener('click', function (e) {
-        const link = e.target.closest('[data-step]');
-        if (!link) return;
-        e.preventDefault();
-        showStep(link.getAttribute('data-step'));
-      });
-
-      window.addEventListener('hashchange', function () {
-        const m = location.hash.match(/^#step([1-5])$/);
-        if (m) showStep(m[1]);
-      });
-
-      const no2 = document.getElementById('no2');
-      if (no2) {
-        no2.addEventListener('click', function () {
-          document.getElementById('note2').textContent = 'Eh mana boleh tidak! Tekan Setuju lah.';
+      function openPage(num) {
+        pages.forEach(function (p) {
+          p.classList.toggle('show', p.getAttribute('data-page') === String(num));
         });
       }
 
-      const agree3 = document.getElementById('agree3');
-      const think3 = document.getElementById('think3');
-      const note3 = document.getElementById('note3');
+      document.querySelectorAll('[data-next]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openPage(btn.getAttribute('data-next'));
+        });
+      });
+
+      document.getElementById('p2No').addEventListener('click', function () {
+        document.getElementById('p2Msg').textContent = 'Mana boleh tidak! Tekan Setuju.';
+      });
 
       function hop(el) {
-        const x = Math.round(Math.random() * 130 - 65);
-        const y = Math.round(Math.random() * 60 - 30);
-        el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+        const dx = Math.floor(Math.random() * 120) - 60;
+        const dy = Math.floor(Math.random() * 50) - 25;
+        el.style.transform = 'translate(' + dx + 'px, ' + dy + 'px)';
       }
 
-      if (agree3) {
-        agree3.addEventListener('click', function () {
-          if (dodgeCount < 2) {
-            dodgeCount++;
-            hop(agree3);
-            note3.textContent = 'Eleh lari! Kejar lagi (' + dodgeCount + '/2)';
-          } else {
-            showStep(4);
-          }
-        });
-      }
+      const p3Yes = document.getElementById('p3Yes');
+      const p3No = document.getElementById('p3No');
+      const p3Msg = document.getElementById('p3Msg');
 
-      if (think3) {
-        think3.addEventListener('click', function () {
-          hop(think3);
-          note3.textContent = 'Fikir dulu pun lari! Tekan Setuju je.';
-        });
-      }
+      p3Yes.addEventListener('click', function () {
+        if (runCount < 2) {
+          runCount += 1;
+          hop(p3Yes);
+          p3Msg.textContent = 'Eleh lari! Kejar lagi (' + runCount + '/2)';
+        } else {
+          openPage(4);
+        }
+      });
 
-      const init = location.hash.match(/^#step([1-5])$/);
-      if (init) showStep(init[1]);
+      p3No.addEventListener('click', function () {
+        hop(p3No);
+        p3Msg.textContent = 'Fikir dulu pun lari! Tekan Setuju.';
+      });
     })();
   </script>
 </body>
