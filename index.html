@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surprise Untuk Kamu</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #2b1055, #120924 70%);
+      color: #fff;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 182, 193, 0.2);
+      color: #ffd6e0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 10px; font-size: 24px; }
+    p { margin: 0 0 20px; line-height: 1.55; color: #f3e8ff; font-size: 15px; }
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 16px;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff5e8e, #ff9966);
+      color: #190814;
+      box-shadow: 0 10px 24px rgba(255, 94, 142, 0.35);
+      transition: transform 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+    .hidden { display: none; }
+    .ticket {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px dashed rgba(255, 220, 235, 0.55);
+      text-align: left;
+      line-height: 1.65;
+    }
+    .ticket strong { color: #ffd6e0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">Birthday Surprise</div>
+
+    <div id="step1">
+      <h1>Ada sesuatu untuk awak...</h1>
+      <p>Tekan butang kat bawah ni pelan-pelan. Jangan intai dulu.</p>
+      <button onclick="goStep(2)">Tekan Sini (1/3)</button>
+    </div>
+
+    <div id="step2" class="hidden">
+      <h1>Hadiah #1 Dah Unlock</h1>
+      <p>Bukan barang dalam kotak, tapi masa kita berdua malam ni.</p>
+      <button onclick="goStep(3)">Buka Hadiah (2/3)</button>
+    </div>
+
+    <div id="step3" class="hidden">
+      <h1>Happy Birthday! 🎬</h1>
+      <p>Malam ni kita ada <strong>movie date</strong> sebagai hadiah pertama birthday awak.</p>
+      <div class="ticket">
+        <div><strong>Filem:</strong> Jumanji: Open World</div>
+        <div><strong>Lokasi:</strong> GSC Puchong - IOI Mall</div>
+        <div><strong>Masa:</strong> 12:35 AM (Fri, 25 Dec 2026)</div>
+        <div><strong>Dewan & Seat:</strong> Hall 4 · A07, A08</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function goStep(n) {
+      document.getElementById('step1').classList.toggle('hidden', n !== 1);
+      document.getElementById('step2').classList.toggle('hidden', n !== 2);
+      document.getElementById('step3').classList.toggle('hidden', n !== 3);
+    }
+  </script>
+</body>
+</html>
