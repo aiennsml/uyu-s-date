@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Emergency Summons 🚨</title>
+  <title>Notis Saman Ikhwan 🚨</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
@@ -11,7 +11,7 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      background: radial-gradient(circle at top, #3b0d54, #14071f 72%);
+      background: radial-gradient(circle at top, #4a0e1c, #0b0709 72%);
       color: #fff;
       padding: 22px;
       overflow: hidden;
@@ -20,18 +20,18 @@
       position: relative;
       width: 100%;
       max-width: 400px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(18, 10, 13, 0.9);
+      border: 1px solid rgba(185, 45, 78, 0.45);
       backdrop-filter: blur(14px);
       border-radius: 26px;
       padding: 28px 22px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
       z-index: 2;
     }
     .progress {
       height: 6px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.12);
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 18px;
@@ -39,7 +39,7 @@
     .progress-bar {
       height: 100%;
       width: 20%;
-      background: linear-gradient(90deg, #ff4d8d, #ffb347);
+      background: linear-gradient(90deg, #7a1228, #d6284c);
       transition: width 0.35s ease;
     }
     .badge {
@@ -48,14 +48,15 @@
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      background: rgba(255, 94, 142, 0.22);
-      color: #ffd6e6;
+      background: rgba(150, 20, 48, 0.35);
+      color: #ffb3c1;
+      border: 1px solid rgba(214, 40, 76, 0.45);
       padding: 6px 12px;
       border-radius: 999px;
       margin-bottom: 14px;
     }
-    h1 { margin: 0 0 10px; font-size: 25px; line-height: 1.2; }
-    p { margin: 0 0 20px; line-height: 1.6; color: #f6e9ff; font-size: 15px; }
+    h1 { margin: 0 0 12px; font-size: 24px; line-height: 1.25; color: #fff; }
+    p { margin: 0 0 20px; line-height: 1.6; color: #f1d5dc; font-size: 15px; }
     .btn-main {
       width: 100%;
       border: 0;
@@ -64,9 +65,10 @@
       font-size: 16px;
       font-weight: 800;
       cursor: pointer;
-      background: linear-gradient(135deg, #ff4d8d, #ff9966);
-      color: #190613;
-      box-shadow: 0 12px 26px rgba(255, 77, 141, 0.38);
+      background: linear-gradient(135deg, #9b1430, #5c091a);
+      color: #fff;
+      border: 1px solid rgba(255, 130, 155, 0.35);
+      box-shadow: 0 12px 26px rgba(120, 12, 34, 0.45);
       transition: transform 0.15s ease;
     }
     .btn-main:active { transform: scale(0.96); }
@@ -74,36 +76,51 @@
       position: relative;
       display: flex;
       gap: 10px;
-      min-height: 54px;
+      min-height: 130px;
       align-items: center;
       justify-content: center;
+      flex-wrap: wrap;
     }
-    .btn-dodge {
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
+    .btn-dodge, .btn-agree {
       border-radius: 14px;
       padding: 13px 16px;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      transition: transform 0.18s ease;
+      transition: transform 0.16s ease;
+    }
+    .btn-agree {
+      border: 1px solid rgba(255, 145, 168, 0.5);
+      background: linear-gradient(135deg, #a81635, #630a1d);
+      color: #fff;
+    }
+    .btn-dodge {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f1d5dc;
     }
     .hidden { display: none; }
+    .note {
+      margin-top: 12px;
+      margin-bottom: 0;
+      font-size: 13px;
+      color: #ff9eb3;
+      min-height: 20px;
+    }
     .ticket {
       margin-top: 16px;
       padding: 18px;
       border-radius: 20px;
-      background: linear-gradient(160deg, rgba(255, 214, 102, 0.16), rgba(255, 77, 141, 0.16));
-      border: 1.5px dashed rgba(255, 224, 150, 0.75);
+      background: linear-gradient(160deg, rgba(122, 18, 40, 0.35), rgba(20, 10, 14, 0.85));
+      border: 1.5px dashed rgba(235, 92, 122, 0.75);
       text-align: left;
-      line-height: 1.7;
+      line-height: 1.75;
     }
     .ticket-title {
       font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: #ffe29a;
+      color: #ff9eb3;
       font-weight: 800;
       margin-bottom: 6px;
     }
@@ -111,7 +128,7 @@
       margin-top: 16px;
       font-size: 17px;
       font-weight: 800;
-      color: #ff9ec4;
+      color: #ff8fa6;
     }
     .confetti {
       position: fixed;
@@ -129,64 +146,68 @@
   </style>
 </head>
 <body>
-  <div class="card" id="card">
+  <div class="card">
     <div class="progress"><div class="progress-bar" id="bar"></div></div>
 
+    <!-- Page 1 -->
     <div id="step1">
-      <div class="badge">Notis Rasmi</div>
-      <h1>Psst... jangan scroll dulu 😏</h1>
-      <p>Ada waran date yang dah ditandatangani. Tekan bawah kalau berani.</p>
-      <button class="btn-main" onclick="goStep(2)">Buka Waran (1/5)</button>
+      <div class="badge">Saman Rasmi</div>
+      <h1>hellooo awak ada saman ni ikhwannn!!</h1>
+      <p>haa tekan ni check saman awak</p>
+      <button class="btn-main" onclick="goStep(2)">Check Saman Sekarang</button>
     </div>
 
+    <!-- Page 2 -->
     <div id="step2" class="hidden">
-      <div class="badge">Amaran #1</div>
-      <h1>awak ingat boleh lari?</h1>
-      <p>Malam ni kita ada <strong>date</strong>. Pilihan "tak nak" dah lama expired.</p>
-      <button class="btn-main" onclick="goStep(3)">Saya Akur (2/5)</button>
-    </div>
-
-    <div id="step3" class="hidden">
-      <div class="badge">Paksaan Manja</div>
-      <h1>Jom date. Titik.</h1>
-      <div class="btn-row" id="row">
-        <button class="btn-main" style="width:auto; flex:1;" onclick="goStep(4)">Setuju, jom! 😍</button>
-        <button class="btn-dodge" id="dodgeBtn" onmouseenter="dodge()" ontouchstart="dodge()" onclick="dodge()">Fikir dulu 🙄</button>
+      <div class="badge">Kes Berat</div>
+      <h1>awk ingt awk boleh lari ke? byarr dlu mlam ni!!</h1>
+      <p>Pilih jawapan awak dengan berhati-hati.</p>
+      <div class="btn-row">
+        <button class="btn-agree" onclick="goStep(3)">Setuju</button>
+        <button class="btn-dodge" onclick="rejectStep2()">Tidak</button>
       </div>
-      <p id="dodgeNote" style="margin-top:14px; margin-bottom:0; font-size:13px; color:#ffc2d9;"></p>
+      <p class="note" id="step2Note"></p>
     </div>
 
+    <!-- Page 3 -->
+    <div id="step3" class="hidden">
+      <div class="badge">Arahan Muktamad</div>
+      <h1>JOM DATE. TITK.</h1>
+      <p>Cuba tekan... kalau sempatlah 😏</p>
+      <div class="btn-row">
+        <button class="btn-agree" id="agreeBtn" onmouseenter="runAway('agreeBtn', 'step3')" ontouchstart="runAway('agreeBtn', 'step3')" onclick="handleAgree3()">Setuju</button>
+        <button class="btn-dodge" id="thinkBtn" onmouseenter="runAway('thinkBtn', 'step3')" ontouchstart="runAway('thinkBtn', 'step3')" onclick="runAway('thinkBtn', 'step3')">Fikir dulu</button>
+      </div>
+      <p class="note" id="step3Note"></p>
+    </div>
+
+    <!-- Page 4 -->
     <div id="step4" class="hidden">
-      <div class="badge">Syarat Mutlak</div>
-      <h1>Amik saya sekali ya 🚗💨</h1>
-      <p>Dah terima date tu, jangan lupa tugas wajib: <strong>amik saya</strong> depan pintu. No excuse.</p>
-      <button class="btn-main" onclick="goStep(5)">Dah On Enjin (4/5)</button>
+      <div class="badge">Wajib Amik 🏍️</div>
+      <h1>Amik saya sekali ya 🏍️</h1>
+      <p>Dah settle bab date, jangan lupa rempit/gerak amik saya sekali 🏍️. No excuse!</p>
+      <button class="btn-main" onclick="goStep(5)">Dah On Enjin 🏍️</button>
     </div>
 
+    <!-- Page 5 -->
     <div id="step5" class="hidden">
-      <div class="badge">Confirmed</div>
-      <h1>Jom Date Malam Ni! 🎬</h1>
-      <p>I love him so much — sampai kena paksa keluar sekali.</p>
+      <div class="badge">Saman Selesai</div>
+      <h1>ilove you cinterr!! mahh!!</h1>
+      <p>I love you so much. Bukti bayaran saman malam ni dah keluar:</p>
       <div class="ticket">
         <div class="ticket-title">Official Date Pass</div>
         <div><strong>Movie:</strong> Jumanji: Open World</div>
         <div><strong>Lokasi:</strong> GSC Puchong - IOI Mall</div>
         <div><strong>Masa:</strong> 12:35 AM (Fri, 25 Dec 2026)</div>
         <div><strong>Hall & Seat:</strong> Hall 4 · A07, A08</div>
-        <div><strong>Driver:</strong> Awak (wajib amik saya)</div>
+        <div><strong>Driver:</strong> Ikhwan 🏍️</div>
       </div>
-      <div class="love">I love him so much. So jom date! ❤️</div>
+      <div class="love">I love you so much! ❤️</div>
     </div>
   </div>
 
   <script>
-    const dodgeLines = [
-      "Eh lari pulak. Tekan je butang sebelah tu!",
-      "Takde option mengelak malam ni 😌",
-      "Cuba lagi, tetap kena date jugak.",
-      "Okay dah penat kejar awak. Klik 'Setuju, jom!' je."
-    ];
-    let dodgeCount = 0;
+    let agreeDodgeCount = 0;
 
     function goStep(n) {
       for (let i = 1; i <= 5; i++) {
@@ -196,28 +217,42 @@
       if (n === 5) launchConfetti();
     }
 
-    function dodge() {
-      const btn = document.getElementById('dodgeBtn');
-      const note = document.getElementById('dodgeNote');
-      const x = (Math.random() * 140 - 70);
-      const y = (Math.random() * 90 - 45);
+    function rejectStep2() {
+      document.getElementById('step2Note').textContent = 'Eh mana boleh tidak! Tekan Setuju lah 😤';
+    }
+
+    function runAway(id, page) {
+      const btn = document.getElementById(id);
+      const x = (Math.random() * 170 - 85);
+      const y = (Math.random() * 95 - 45);
       btn.style.transform = `translate(${x}px, ${y}px)`;
-      note.textContent = dodgeLines[Math.min(dodgeCount, dodgeLines.length - 1)];
-      dodgeCount++;
+
+      if (page === 'step3') {
+        agreeDodgeCount++;
+        const note = document.getElementById('step3Note');
+        if (agreeDodgeCount >= 4) {
+          note.textContent = 'Okay dah penat kejar awak 😅 Tekan Setuju sekali lagi je terus lepas!';
+        } else {
+          note.textContent = id === 'thinkBtn'
+            ? 'Fikir dulu pun lari! Kejar Setuju tu sampai dapat 😏'
+            : 'Eleh lari pulak! Cepat tangkap Setuju tu!';
+        }
+      }
+    }
+
+    function handleAgree3() {
+      if (agreeDodgeCount < 4) {
+        runAway('agreeBtn', 'step3');
+        return;
+      }
+      goStep(4);
     }
 
     function launchConfetti() {
-      const colors = ['#ff4d8d', '#ffb347', '#ffe29a', '#c77dff', '#ff85a1'];
+      const colors = ['#d6284c', '#8f122b', '#ff8fa6', '#590717', '#ffd6de'];
       for (let i = 0; i < 45; i++) {
         const piece = document.createElement('div');
         piece.className = 'confetti';
         piece.style.left = Math.random() * 100 + 'vw';
         piece.style.background = colors[i % colors.length];
-        piece.style.animationDuration = (2.2 + Math.random() * 2.2) + 's';
-        piece.style.animationDelay = (Math.random() * 0.7) + 's';
-        document.body.appendChild(piece);
-      }
-    }
-  </script>
-</body>
-</html>
+        piece.style.animationDuration =
